@@ -1,4 +1,4 @@
-# Agentic AI Research Assistant
+# AgentPress
 
 A multi-agent AI system built using **CrewAI**, **OpenAI GPT-4**, and **YouTube Knowledge Extraction Tools** to automate research and content creation. The application uses specialised AI agents to analyse educational YouTube content, extract key insights, and generate high-quality technical articles on AI, Machine Learning, Data Science, and related topics.
 
@@ -350,10 +350,3 @@ This project demonstrates practical experience with:
 
 ---
 
-## Disclaimer
-
-This project is intended for educational and research purposes. Generated content should be reviewed for accuracy before publication or professional use.
-
----
-
-⭐ If you find this project useful, consider giving the repository a star.

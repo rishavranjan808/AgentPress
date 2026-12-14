@@ -1,352 +1,187 @@
 # AgentPress
 
-A multi-agent AI system built using **CrewAI**, **OpenAI GPT-4**, and **YouTube Knowledge Extraction Tools** to automate research and content creation. The application uses specialised AI agents to analyse educational YouTube content, extract key insights, and generate high-quality technical articles on AI, Machine Learning, Data Science, and related topics.
+**A multi-agent research and content generation pipeline powered by YouTube knowledge extraction.**
 
----
+AgentPress uses CrewAI and OpenAI GPT-4 to transform educational YouTube content into structured technical articles.
 
-## Project Overview
+A specialised Research Agent retrieves and analyses relevant video content, then passes its findings to a Writer Agent that produces a coherent article on topics across AI, Machine Learning, Data Science, and related fields.
 
-Traditional content creation requires significant time for research, information gathering, fact verification, and writing. This project demonstrates how autonomous AI agents can collaborate to streamline that process.
+> YouTube knowledge in. Structured research. Technical articles out.
 
-The system leverages CrewAI's multi-agent orchestration framework to assign specialised responsibilities to separate AI agents:
+## What it does
 
-- A **Research Agent** gathers and analyses relevant information from YouTube educational content.
-- A **Writer Agent** transforms research findings into structured and engaging technical articles.
+- **Topic-driven research:** Accepts a subject and searches relevant educational YouTube content.
+- **Knowledge extraction:** Uses YouTube search tools to gather information from videos associated with the configured channel.
+- **Research orchestration:** Assigns content discovery and analysis to a dedicated Research Agent.
+- **Article generation:** Passes research findings to a Writer Agent for structured technical content generation.
+- **Sequential execution:** Coordinates research and writing tasks through CrewAI.
+- **Agent memory and caching:** Uses CrewAI memory and caching capabilities during execution.
 
-By combining autonomous agents with external knowledge retrieval, the system simulates a collaborative AI research and writing workflow.
+## Architecture
 
----
+```mermaid id="agentpress01"
+flowchart TD
+    A([User Topic]) --> B[Research Task]
+    B --> C[Blog Researcher Agent]
+    C --> D[YouTube Search Tool]
+    D --> E[Video Knowledge Extraction]
+    E --> F[Research Findings]
+    F --> G[Blog Writer Agent]
+    G --> H[Article Generation]
+    H --> I([Final Technical Article])
+```
 
-## Features
+## Agent Configuration
 
-### Multi-Agent Architecture
+| Agent | Responsibility | Capabilities |
+|---|---|---|
+| Blog Researcher | Discover and analyse relevant YouTube content | Tool access, memory, delegation |
+| Blog Writer | Convert research findings into technical articles | Contextual input, memory, content generation |
 
-The application uses multiple specialised AI agents that collaborate to complete complex tasks.
+## Execution Workflow
 
-#### Research Agent
+| Stage | Implementation |
+|---|---|
+| Input | User-provided research topic |
+| Research | CrewAI Research Agent |
+| Knowledge retrieval | YouTube search tool |
+| Information processing | Video content analysis and insight extraction |
+| Content generation | CrewAI Writer Agent |
+| Orchestration | CrewAI sequential process |
+| LLM inference | OpenAI GPT-4 |
 
-Responsible for:
+## Example
 
-- Searching educational YouTube content
-- Extracting relevant information
-- Identifying key concepts
-- Gathering supporting knowledge for the topic
-
-#### Writer Agent
-
-Responsible for:
-
-- Organising research findings
-- Generating structured content
-- Creating readable technical articles
-- Simplifying complex concepts
-
----
-
-### YouTube Knowledge Extraction
-
-Utilises CrewAI's YouTube search capabilities to retrieve topic-specific information from educational content.
-
-Current implementation searches content from:
+**Input**
 
 ```text
-@krishnaik06
+AI vs ML vs DL vs Data Science
 ```
 
----
-
-### Autonomous Task Orchestration
-
-CrewAI coordinates agent collaboration using a sequential workflow:
+**Workflow**
 
 ```text
-Research Agent
-        ↓
-Research Output
-        ↓
-Writer Agent
-        ↓
-Final Blog Article
+Research topic
+      ↓
+Search educational YouTube content
+      ↓
+Extract relevant information
+      ↓
+Organise research findings
+      ↓
+Generate technical article
 ```
 
----
+**Output**
 
-### Agent Memory
-
-Agents maintain contextual memory throughout execution, enabling better continuity and improved content generation.
-
----
-
-### Caching Support
-
-The application uses CrewAI caching mechanisms to improve performance and reduce repeated processing.
-
----
-
-## System Architecture
-
-```text
-User Topic
-     │
-     ▼
-Research Task
-     │
-     ▼
-Blog Researcher Agent
-     │
-     ▼
-YouTube Search Tool
-     │
-     ▼
-Knowledge Extraction
-     │
-     ▼
-Blog Writer Agent
-     │
-     ▼
-Content Generation
-     │
-     ▼
-Final Article
-```
-
----
-
-## Technology Stack
-
-### AI & LLM
-
-- OpenAI GPT-4
-- CrewAI
-
-### Agent Framework
-
-- CrewAI Agents
-- CrewAI Tasks
-- CrewAI Process Management
-
-### Knowledge Retrieval
-
-- YouTube Channel Search Tool
-- External Content Analysis
-
-### Backend
-
-- Python
-
-### Environment Management
-
-- Python Dotenv
-
----
-
-## Project Structure
-
-```text
-.
-├── agents.py          # AI agent definitions
-├── tasks.py           # Task definitions
-├── tools.py           # YouTube search tools
-├── crew.py            # Crew orchestration logic
-├── requirements.txt   # Project dependencies
-└── README.md
-```
-
----
-
-## Agents
-
-### Blog Researcher Agent
-
-**Role:** Blog Researcher from YouTube Videos
-
-Responsibilities:
-
-- Search relevant videos
-- Analyse educational content
-- Extract useful information
-- Provide structured insights
-
-Capabilities:
-
-- Memory enabled
-- Tool access enabled
-- Delegation enabled
-
----
-
-### Blog Writer Agent
-
-**Role:** Blog Writer
-
-Responsibilities:
-
-- Convert research into written content
-- Generate engaging articles
-- Simplify technical concepts
-- Improve readability
-
-Capabilities:
-
-- Memory enabled
-- Access to research output
-- Content generation
-
----
-
-## Installation
-
-### Clone Repository
-
-```bash
-git clone https://github.com/yourusername/agentic-ai-research-assistant.git
-
-cd agentic-ai-research-assistant
-```
-
----
-
-### Create Virtual Environment
-
-```bash
-python -m venv venv
-```
-
-Linux/macOS
-
-```bash
-source venv/bin/activate
-```
-
-Windows
-
-```bash
-venv\Scripts\activate
-```
-
----
-
-### Install Dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
----
-
-### Configure Environment Variables
-
-Create a `.env` file:
-
-```env
-OPENAI_API_KEY=YOUR_API_KEY
-```
-
----
-
-### Run the Project
-
-```bash
-python crew.py
-```
-
----
-
-## Example Usage
-
-Input:
-
-```text
-AI VS ML VS DL vs Data Science
-```
-
-Output:
-
-```text
-A comprehensive article explaining:
+A structured article covering:
 
 - Artificial Intelligence
 - Machine Learning
 - Deep Learning
 - Data Science
+- Relationships and differences
+- Applications and examples
 
-Including relationships, differences,
-real-world applications, and examples.
+## Technology Stack
+
+| Layer | Technology |
+|---|---|
+| Language | Python |
+| LLM | OpenAI GPT-4 |
+| Agent orchestration | CrewAI |
+| Agent components | CrewAI Agents, Tasks, Process |
+| Knowledge retrieval | YouTube search tools |
+| Memory and caching | CrewAI |
+| Configuration | Python dotenv |
+
+## Project Structure
+
+```text
+AgentPress/
+│
+├── agents.py
+│   Researcher and Writer agent definitions
+│
+├── tasks.py
+│   Research and article-generation tasks
+│
+├── tools.py
+│   YouTube search and knowledge retrieval tools
+│
+├── crew.py
+│   Agent configuration and sequential orchestration
+│
+├── requirements.txt
+└── README.md
 ```
 
----
+## Running Locally
 
-## Use Cases
+**Requirements:** Python, OpenAI API key, and internet access.
 
-- AI Research Automation
-- Technical Content Generation
-- Educational Blog Creation
-- Knowledge Extraction from YouTube
-- Learning Material Generation
-- Research Summarisation
-- Agentic AI Experimentation
+```bash
+git clone https://github.com/yourusername/agentic-ai-research-assistant.git
+cd agentic-ai-research-assistant
 
----
+python -m venv venv
+```
 
-## Key Concepts Demonstrated
+Activate the environment:
 
-### Agentic AI
+```bash
+# Windows
+venv\Scripts\activate
 
-Implementation of autonomous AI agents with specialised responsibilities.
+# macOS / Linux
+source venv/bin/activate
+```
 
-### Multi-Agent Systems
+Install dependencies:
 
-Collaboration between independent agents to solve complex tasks.
+```bash
+pip install -r requirements.txt
+```
 
-### Tool Calling
+Create a `.env` file:
 
-Integration of external tools within autonomous agent workflows.
+```env
+OPENAI_API_KEY=your_openai_api_key
+```
 
-### LLM Orchestration
+Launch:
 
-Management of multiple AI agents using CrewAI.
+```bash
+python crew.py
+```
 
-### Knowledge Augmentation
+## Engineering Considerations
 
-Enhancing LLM outputs through external information retrieval.
+- **Role separation:** Research and writing are handled by separate agents with distinct responsibilities.
+- **Sequential orchestration:** The Writer Agent receives the Research Agent's output as its task context.
+- **External knowledge integration:** YouTube search tools provide source material beyond the LLM's internal knowledge.
+- **Execution efficiency:** CrewAI caching and memory are enabled to support repeated and context-aware execution.
+- **Configurable workflow:** Agent roles, task descriptions, tools, and execution settings are maintained in separate modules.
 
----
+## Limitations and Next Steps
 
-## Future Enhancements
+AgentPress is a prototype focused on multi-agent research and content generation.
 
-- Support for multiple YouTube channels
-- Dynamic channel selection
-- Web search integration
-- RAG-based knowledge retrieval
-- Streamlit web interface
-- PDF export functionality
-- LinkedIn post generation
-- Newsletter creation
-- Multi-language support
+Potential improvements include:
 
----
+- Dynamic YouTube channel selection.
+- Support for multiple channels and broader source discovery.
+- Web search and additional research sources.
+- Source citations and claim-level verification.
+- RAG-based knowledge storage and retrieval.
+- Article quality and factual consistency evaluation.
+- Streamlit interface for interactive topic submission.
+- PDF export, LinkedIn posts, and newsletter generation.
+- Multilingual article generation.
 
-## Limitations
+## Current Constraints
 
-- Currently configured for a specific YouTube channel.
+- YouTube research is configured around a specific channel (`@krishnaik06`).
 - Requires an OpenAI API key.
-- Output quality depends on source content availability.
-- Internet connection required for knowledge retrieval.
-
----
-
-## Learning Outcomes
-
-This project demonstrates practical experience with:
-
-- CrewAI
-- LLM Orchestration
-- Multi-Agent Systems
-- Autonomous Agents
-- Tool Integration
-- Prompt Engineering
-- OpenAI APIs
-- Agent Memory and Task Planning
-
----
-
+- Research quality depends on source availability and extracted content.
+- Generated articles may contain unsupported claims and require factual review.
